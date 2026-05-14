@@ -1,0 +1,81 @@
+@import './base.css';
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+}
+
+:root {
+  --bg-primary: #1a1a2e;
+  --bg-secondary: #16213e;
+  --accent-primary: #667eea;
+  --accent-secondary: #764ba2;
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.8);
+  --card-front: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  --card-back: white;
+}
+
+main.dark {
+  --bg-primary: #1a1a2e;
+  --text-primary: #ffffff;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+main.light {
+  --bg-primary: #f8f9fa;
+  --text-primary: #212529;
+  --text-secondary: #6c757d;
+  --card-front: linear-gradient(135deg, #667eea, #764ba2);
+  --card-back: #ffffff;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+main.colorful {
+  --bg-primary: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+  --text-primary: #ffffff;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.theme-switcher {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+  display: flex;
+  gap: 10px;
+}
+
+.theme-switcher button {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  backdrop-filter: blur(10px);
+}
+
+.theme-switcher button.active {
+  background: var(--accent-primary);
+  transform: scale(1.05);
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+#app {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0;
+  font-weight: normal;
+}
